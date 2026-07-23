@@ -1,12 +1,12 @@
 FROM node:alpine
 
 RUN apk add --no-cache tini git \
-    && npm install -g git-http-server \
-    && adduser -D -g git git
+    && npm install -g git-http-server
 
-USER git
-WORKDIR /home/git
+USER node
+WORKDIR /home/node
 
-RUN git init --bare repository.git
+RUN mkdir -p repos \
+    && git init --bare repos/repository.git
 
-ENTRYPOINT ["tini", "--", "git-http-server", "-p", "3000", "/home/git"]
+ENTRYPOINT ["tini", "--", "git-http-server", "-p", "3000", "/home/node/repos"]

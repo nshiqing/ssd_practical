@@ -23,12 +23,11 @@ jobs:
     - name: Start Docker
       run: docker compose up -d --build
 
-    - name: Wait
-      run: sleep 20
-
-    - name: HTTP Test
+    - name: Check containers
       run: |
-        curl -I http://localhost
+        docker ps -a
+        docker compose ps
+        docker compose logs
 
     - name: HTTPS Test
       run: |

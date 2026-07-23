@@ -35,4 +35,4 @@ services:
         - "3000:3000"
       volumes:
 #         - ./repos:/var/www/git
-        - ./repos:/home/git
+        - ./repos:/home/node/repos
