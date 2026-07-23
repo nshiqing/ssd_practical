@@ -9,6 +9,8 @@ services:
         - ./html:/var/www/html
         - ./default.conf:/etc/nginx/conf.d/default.conf
         - ./certs:/etc/nginx/certs
+      depends_on:
+        - php
     php:
       build:
         context: .
@@ -16,6 +18,8 @@ services:
       container_name: php
       volumes:
         - ./html:/var/www/html
+      depends_on:
+        - mysqldb
     mysqldb:
       image: mysql:8.0
       restart: always

@@ -29,6 +29,10 @@ jobs:
         docker compose ps
         docker compose logs
 
+    - name: HTTP Test
+      run: |
+        curl -I http://localhost
+
     - name: HTTPS Test
       run: |
         curl -k -I https://localhost
